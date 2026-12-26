@@ -3,6 +3,54 @@
   "format": 1,
   "items": [
     {
+      "id": "calendar",
+      "type": "tool",
+      "name": "苹果日历",
+      "description": "看日程、找空档；你打开「可以改」后，还能替你建会、改时间。",
+      "prepare": "Kiki 弹窗让你确认，下载和安装都由它做。Mac 问要不要让它看日历时，点「允许」。",
+      "reads": [
+        "看各个日历里的日程",
+        "搜日程、查有没有撞时间"
+      ],
+      "writes": [
+        "新建、修改和删除日程"
+      ],
+      "author": "PsychQuant",
+      "prep": "需要系统权限",
+      "perm": "默认只看，可打开修改",
+      "size": "约 28 MB",
+      "system": "只支持 Mac",
+      "requires": "macOS 14 以上，Intel 和 Apple 芯片都行",
+      "net": "不联网，只在你的电脑上读写。",
+      "source": "https://github.com/PsychQuant/che-ical-mcp/tree/v1.25.0",
+      "version": "1.25.0",
+      "reviewed": "2026-12-26"
+    },
+    {
+      "id": "reminders",
+      "type": "tool",
+      "name": "苹果提醒事项",
+      "description": "看今天要办的事；你打开「可以改」后，还能替你加提醒、勾掉办完的。",
+      "prepare": "Kiki 弹窗让你确认，下载和安装都由它做。Mac 问要不要让它看提醒事项时，点「允许」。",
+      "reads": [
+        "看各个列表里的提醒",
+        "搜提醒、看标签"
+      ],
+      "writes": [
+        "新建、修改、完成和删除提醒"
+      ],
+      "author": "PsychQuant",
+      "prep": "需要系统权限",
+      "perm": "默认只看，可打开修改",
+      "size": "约 28 MB",
+      "system": "只支持 Mac",
+      "requires": "macOS 14 以上，Intel 和 Apple 芯片都行",
+      "net": "不联网，只在你的电脑上读写。",
+      "source": "https://github.com/PsychQuant/che-ical-mcp/tree/v1.25.0",
+      "version": "1.25.0",
+      "reviewed": "2026-12-26"
+    },
+    {
       "id": "banjia",
       "type": "agent",
       "name": "搬家专家",
