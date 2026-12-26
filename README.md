@@ -40,7 +40,7 @@
 
 ## 工具怎么上架
 
-工具由 Kiki 这边审过再上架，不收 PR 直接加；想要哪个，去 [Discussions](../../discussions) 提。
+工具由 Kiki 这边审过再上架，不收 PR 直接加；想要哪个，去 [Issues](../../issues) 提。
 
 - 链接只带名字（`kiki://install?type=tool&id=calendar`）。装什么、哪个版本、文件的校验和都写在 Kiki 自己的程序里，这里的 `version`、`size` 只是给人看的说明，改了也装不到别的东西。
 - 上架顺序：先发带这个工具的 Kiki，再在 `store.json` 加一条，不然旧版 Kiki 会提示没有这个工具。
@@ -48,4 +48,4 @@
 
 ## 讨论
 
-想法、求助、晒作品，去 [Discussions](../../discussions)。
+想法、求助、晒作品，去 [Issues](../../issues)。
