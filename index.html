@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiki 人才库</title>
-<meta name="description" content="给 Kiki 用的工具和协调者，都由 Kiki 审过，点一下跳到 Kiki 里装上。">
+<title>Kiki Store</title>
+<meta name="description" content="Tools and orchestrators for Kiki, all reviewed by Kiki. One click opens Kiki to install.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-9 32 32)'%3E%3Crect x='7' y='7' width='50' height='50' rx='13' fill='%23fd890c'/%3E%3Crect x='21' y='21' width='8' height='22' rx='4' fill='%23131419'/%3E%3Crect x='35' y='21' width='8' height='22' rx='4' fill='%23131419'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 样子照 kiki-pro 的 Gemini 样稿 design/pages/store-tools.html 版本 2「分栏清单」（用户 2026-12-26 选）；令牌跟 Kiki 界面规范一致 */
@@ -315,20 +315,21 @@ button, input { font: inherit; color: inherit; }
 </head>
 <body>
 <header class="top">
-  <h1 class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-9 32 32)"><rect x="7" y="7" width="50" height="50" rx="13" fill="#fd890c"/><rect x="21" y="21" width="8" height="22" rx="4" fill="#131419"/><rect x="35" y="21" width="8" height="22" rx="4" fill="#131419"/></g></svg>Kiki 人才库</h1>
-  <p>只收录经 Kiki 审核的工具与协调者</p>
+  <h1 class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-9 32 32)"><rect x="7" y="7" width="50" height="50" rx="13" fill="#fd890c"/><rect x="21" y="21" width="8" height="22" rx="4" fill="#131419"/><rect x="35" y="21" width="8" height="22" rx="4" fill="#131419"/></g></svg><span data-t="title">Kiki Store</span></h1>
+  <p data-t="tagline">Only tools and orchestrators reviewed by Kiki</p>
   <div class="tabs" role="tablist" id="kinds"></div>
-  <input class="in" type="search" id="q" placeholder="搜想让 Kiki 做的事，例如：日历、提醒、搬家" aria-label="搜索" autocomplete="off">
-  <a class="btn" href="https://github.com/lkyxuan/kiki-store/issues/new" target="_blank" rel="noopener">提想要的工具</a>
+  <input class="in" type="search" id="q" placeholder="What should Kiki do? Try calendar, reminders" aria-label="Search" autocomplete="off">
+  <a class="btn" href="https://github.com/lkyxuan/kiki-store/issues/new" target="_blank" rel="noopener" data-t="request">Request a tool</a>
+  <button type="button" class="btn btn-text" id="lang" lang="zh-CN">中文</button>
 </header>
 <main class="bench">
-  <aside class="rail" id="rail" aria-label="筛选"></aside>
-  <section class="mid" id="mid"><p class="empty">读取中…</p></section>
-  <aside class="dossier" id="side" aria-label="审核说明书" hidden></aside>
+  <aside class="rail" id="rail" aria-label="Filters"></aside>
+  <section class="mid" id="mid"><p class="empty">Loading…</p></section>
+  <aside class="dossier" id="side" aria-label="Review notes" hidden></aside>
 </main>
 <footer class="foot">
-  <span>点了没反应？先在这台电脑上装好 <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> 并打开过一次；提示没有这个工具，就把 Kiki 更新到最新版。</span>
-  <span>想上架自己做的协调者？写法见<a href="https://github.com/lkyxuan/kiki-store#readme">仓库说明</a></span>
+  <span data-t="footInstall">Nothing happens when you click? Install <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> on this computer and open it once. If Kiki says it doesn't have the tool, update Kiki to the latest version.</span>
+  <span data-t="footSubmit">Want to list an orchestrator you made? See the <a href="https://github.com/lkyxuan/kiki-store#readme">README</a></span>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -340,8 +341,61 @@ const ICONS = {
   reminders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="1.5"/><path d="M11 7h9"/><circle cx="6.5" cy="12" r="1.5"/><path d="M11 12h9"/><circle cx="6.5" cy="17" r="1.5"/><path d="M11 17h9"/></svg>`,
   agent: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg>`,
 };
-const KINDS = { tool: "工具", agent: "协调者" };
-let items = [], kind = "tool", prep = "", sel = "", q = "";
+const KINDS = ["tool", "agent"];
+// 界面文字，两种语言的键要一样；默认英文。上面 HTML 里写死的是英文那份，改英文时两处一起改
+const TEXT = {
+  en: {
+    title: "Kiki Store", tagline: "Only tools and orchestrators reviewed by Kiki",
+    desc: "Tools and orchestrators for Kiki, all reviewed by Kiki. One click opens Kiki to install.",
+    search: "Search", searchHint: "What should Kiki do? Try calendar, reminders", request: "Request a tool", filters: "Filters", notes: "Review notes",
+    footInstall: `Nothing happens when you click? Install <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> on this computer and open it once. If Kiki says it doesn't have the tool, update Kiki to the latest version.`,
+    footSubmit: `Want to list an orchestrator you made? See the <a href="https://github.com/lkyxuan/kiki-store#readme">README</a>`,
+    tool: "Tools", agent: "Orchestrators", install: "Install", openInKiki: "Open in Kiki",
+    view: "View", all: "All reviewed", byPrep: "By setup needed",
+    howTitle: "How we review", how: "We read each tool's source and check what it connects to, version by version. The version is locked, and Kiki won't install a download that doesn't match. Anything not reviewed isn't listed here.",
+    midTool: "Reviewed tools", midAgent: "Reviewed orchestrators", count: (n) => `${n} ${n === 1 ? "item" : "items"} · select one to see details`,
+    colTool: "Tool and what it does", colAgent: "Orchestrator and what it does", colPrep: "Setup and access", colSize: "Size", colSystem: "System",
+    noPrep: "No setup needed", noPerm: "Read the notes first", noSize: "Tiny", noSystem: "Anywhere Kiki runs",
+    emptyTool: "No reviewed tools found", emptyAgent: "No reviewed orchestrators found", emptyHint: "Anything not reviewed isn't listed here. You can request what you need.", clear: "Clear filters",
+    passed: "Reviewed by Kiki", source: "View source ↗", secInstall: "How to install",
+    installTool: "Click Install to open Kiki and install it there", installAgent: "Click Open in Kiki, read the notes, then install",
+    prepare: "Kiki first lists what it will do and who it contacts. Nothing is installed until you confirm.", copy: "Copy link",
+    secDo: "What it helps Kiki do", secCaps: "What it can see and change", reads: "Can see", writes: "Can change (after you allow it)", secNet: "Websites it contacts",
+    secFrom: "Review and source", author: "Author", version: "Reviewed version", requires: "Requires", sourceKey: "Source", date: (d) => ` (${d})`,
+    opening: "Opening Kiki. If your browser asks, choose to allow it", copied: "Copied. In Kiki, paste it under Import an orchestrator", copyFail: "Couldn't copy. Click View source and copy the address from there",
+    loadFail: "Couldn't load the list. Try refreshing the page",
+  },
+  zh: {
+    title: "Kiki 人才库", tagline: "只收录经 Kiki 审核的工具与协调者",
+    desc: "给 Kiki 用的工具和协调者，都由 Kiki 审过，点一下跳到 Kiki 里装上。",
+    search: "搜索", searchHint: "搜想让 Kiki 做的事，例如：日历、提醒、搬家", request: "提想要的工具", filters: "筛选", notes: "审核说明书",
+    footInstall: `点了没反应？先在这台电脑上装好 <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> 并打开过一次；提示没有这个工具，就把 Kiki 更新到最新版。`,
+    footSubmit: `想上架自己做的协调者？写法见<a href="https://github.com/lkyxuan/kiki-store#readme">仓库说明</a>`,
+    tool: "工具", agent: "协调者", install: "安装", openInKiki: "在 Kiki 里打开",
+    view: "查看", all: "全部已审核", byPrep: "按准备工作",
+    howTitle: "怎么审的", how: "工具逐版看过源码和联网情况，锁定版本，下载对不上就不装。没审过的不会出现在这里。",
+    midTool: "审核通过的工具", midAgent: "审核通过的协调者", count: (n) => `共 ${n} 项，点一行在右边看清楚再装`,
+    colTool: "工具与用途", colAgent: "协调者与用途", colPrep: "准备与权限", colSize: "大小", colSystem: "系统",
+    noPrep: "不用准备", noPerm: "装之前先看说明", noSize: "很小", noSystem: "有 Kiki 就行",
+    emptyTool: "没有找到审核过的工具", emptyAgent: "没有找到审核过的协调者", emptyHint: "没审过的不会出现在这里，可以提一个想要的。", clear: "清空筛选",
+    passed: "已通过 Kiki 审核", source: "看源码 ↗", secInstall: "怎么装",
+    installTool: "点「安装」，直接跳到 Kiki 里装", installAgent: "点「在 Kiki 里打开」，看过说明再装",
+    prepare: "Kiki 会先列出它会做什么、会联系谁，你确认了才装上。", copy: "复制链接",
+    secDo: "能让 Kiki 帮你做什么", secCaps: "能看什么、能改什么", reads: "能看什么", writes: "能改什么（你打开后）", secNet: "会联系哪些网站",
+    secFrom: "审核与来源", author: "作者", version: "审核版本", requires: "系统要求", sourceKey: "源码", date: (d) => `（${d}）`,
+    opening: "正在打开 Kiki，浏览器问要不要打开时点允许", copied: "已复制，在 Kiki 的「导入一位协调者」里粘贴", copyFail: "复制不了，点「看源码」从地址栏复制",
+    loadFail: "读不到清单，刷新一下试试",
+  },
+};
+// 网址带 ?lang=zh 或 ?lang=en 的以网址为准，其次是上次选的，都没有就英文（不跟浏览器语言）
+const saved = () => { try { return localStorage.getItem("lang"); } catch { return null; } };
+let lang = [new URLSearchParams(location.search).get("lang"), saved()].find((l) => l === "en" || l === "zh") || "en";
+let t = TEXT[lang];
+let items = [], kind = "tool", prep = "", sel = "", q = "", failed = false;
+
+// store.json 里中文写在外层，英文写在 en 里；只认这几样文字，仓库、版本这些安装用的不许在 en 里改
+const WORDS = ["name", "description", "prepare", "reads", "writes", "prep", "perm", "size", "system", "requires", "net"];
+const tr = (x, k) => (lang === "en" && x.en?.[k]) || x[k];
 
 // 工具只带一个名字：装什么、哪个版本由 Kiki 自己的名单定
 const link = (x) => {
@@ -354,51 +408,73 @@ const tree = (x) => x.type === "tool" ? x.source : `https://github.com/${x.repo}
 const raw = (x, f) => `https://raw.githubusercontent.com/${x.repo}/${x.ref}/${enc(x.path ? x.path + "/" + f : f)}`;
 const ver = (x) => x.type === "tool" ? x.version : x.ref.slice(0, 7);
 const mark = (x, sm) => `<span class="mark${sm ? " sm" : ""}" aria-hidden="true">${ICONS[x.id] || ICONS.agent}</span>`;
-const go = (x, big) => `<a class="btn primary${big ? "" : " sm"}" href="${esc(link(x))}" data-go>${x.type === "tool" ? "安装" : "在 Kiki 里打开"}</a>`;
+const go = (x, big) => `<a class="btn primary${big ? "" : " sm"}" href="${esc(link(x))}" data-go>${x.type === "tool" ? t.install : t.openInKiki}</a>`;
 const ul = (a) => `<ul>${a.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
 
-const shown = () => items.filter((x) => x.type === kind && (!prep || x.prep === prep) && (!q || [x.name, x.author, x.description, ...(x.reads || []), ...(x.writes || [])].join(" ").toLowerCase().includes(q)));
+// 两种语言的字都搜，切到哪种都能用另一种找到
+const shown = () => items.filter((x) => x.type === kind && (!prep || x.prep === prep) && (!q || [x.author, ...[x, x.en || {}].flatMap((w) => [w.name, w.description, w.reads, w.writes]).flat()].join(" ").toLowerCase().includes(q)));
 
 function render() {
-  const all = items.filter((x) => x.type === kind), list = shown(), cur = list.find((x) => x.id === sel) || list[0];
-  $("#kinds").innerHTML = Object.entries(KINDS).map(([k, n]) => `<button type="button" class="tab" role="tab" aria-selected="${k === kind}" data-kind="${k}">${n} <small>${items.filter((x) => x.type === k).length}</small></button>`).join("");
+  const tool = kind === "tool", all = items.filter((x) => x.type === kind), list = shown(), cur = list.find((x) => x.id === sel) || list[0];
+  $("#kinds").innerHTML = KINDS.map((k) => `<button type="button" class="tab" role="tab" aria-selected="${k === kind}" data-kind="${k}">${t[k]} <small>${items.filter((x) => x.type === k).length}</small></button>`).join("");
   const rail = (v, n, c) => `<button type="button" class="rail-item${prep === v ? " on" : ""}" data-prep="${esc(v)}" aria-pressed="${prep === v}"><span>${esc(n)}</span><small>${c}</small></button>`;
   const preps = [...new Set(all.map((x) => x.prep).filter(Boolean))];
-  $("#rail").innerHTML = `<div class="rail-sec"><div class="rail-h">查看</div>${rail("", "全部已审核", all.length)}</div>
-    ${preps.length ? `<div class="rail-sec"><div class="rail-h">按准备工作</div>${preps.map((p) => rail(p, p, all.filter((x) => x.prep === p).length)).join("")}</div>` : ""}
-    <div class="rail-box"><b>怎么审的</b><span>工具逐版看过源码和联网情况，锁定版本，下载对不上就不装。没审过的不会出现在这里。</span></div>`;
-  $("#mid").innerHTML = `<div class="mid-bar"><div class="mid-bar-l"><h2>审核通过的${KINDS[kind]}</h2><small>共 ${list.length} 项，点一行在右边看清楚再装</small></div></div>
-    ${list.length ? `<div class="col-head"><span>${KINDS[kind]}与用途</span><span>准备与权限</span><span>大小</span><span>系统</span><span></span></div>
+  $("#rail").innerHTML = `<div class="rail-sec"><div class="rail-h">${t.view}</div>${rail("", t.all, all.length)}</div>
+    ${preps.length ? `<div class="rail-sec"><div class="rail-h">${t.byPrep}</div>${preps.map((p) => rail(p, tr(all.find((x) => x.prep === p), "prep"), all.filter((x) => x.prep === p).length)).join("")}</div>` : ""}
+    <div class="rail-box"><b>${t.howTitle}</b><span>${t.how}</span></div>`;
+  $("#mid").innerHTML = `<div class="mid-bar"><div class="mid-bar-l"><h2>${tool ? t.midTool : t.midAgent}</h2><small>${t.count(list.length)}</small></div></div>
+    ${list.length ? `<div class="col-head"><span>${tool ? t.colTool : t.colAgent}</span><span>${t.colPrep}</span><span>${t.colSize}</span><span>${t.colSystem}</span><span></span></div>
     <div class="list">${list.map((x) => `<div class="row${x === cur ? " on" : ""}" data-sel="${esc(x.id)}">
-      <button type="button" class="cell-pick" aria-pressed="${x === cur}">${mark(x, true)}<span class="cell-t"><b>${esc(x.name)}</b><span>${esc(x.description)}</span></span></button>
-      <span class="cell-prep"><span>${esc(x.prep || "不用准备")}</span><small>${esc(x.perm || "装之前先看说明")}</small></span>
-      <span class="cell-size">${esc(x.size || "很小")}</span><span class="cell-prep">${esc(x.system || "有 Kiki 就行")}</span><span class="cell-act">${go(x)}</span></div>`).join("")}</div>`
-    : `<div class="empty"><b>没有找到审核过的${KINDS[kind]}</b><p>没审过的不会出现在这里，可以提一个想要的。</p><button type="button" class="btn" data-clear>清空筛选</button></div>`}`;
+      <button type="button" class="cell-pick" aria-pressed="${x === cur}">${mark(x, true)}<span class="cell-t"><b>${esc(tr(x, "name"))}</b><span>${esc(tr(x, "description"))}</span></span></button>
+      <span class="cell-prep"><span>${esc(tr(x, "prep") || t.noPrep)}</span><small>${esc(tr(x, "perm") || t.noPerm)}</small></span>
+      <span class="cell-size">${esc(tr(x, "size") || t.noSize)}</span><span class="cell-prep">${esc(tr(x, "system") || t.noSystem)}</span><span class="cell-act">${go(x)}</span></div>`).join("")}</div>`
+    : `<div class="empty"><b>${tool ? t.emptyTool : t.emptyAgent}</b><p>${t.emptyHint}</p><button type="button" class="btn" data-clear>${t.clear}</button></div>`}`;
   $("#side").hidden = !cur;
   $("#side").innerHTML = cur ? side(cur) : "";
 }
 function side(x) {
   const sec = (h, body, right = "") => `<section class="d-sec"><div class="d-sec-h"><span>${h}</span>${right}</div>${body}</section>`;
   const kv = (rows) => `<div class="d-kv">${rows.filter((r) => r[1]).map(([k, v]) => `<div class="d-kv-row"><span>${k}</span><span>${v}</span></div>`).join("")}</div>`;
-  const src = `<a href="${esc(tree(x))}" target="_blank" rel="noopener">看源码 ↗</a>`;
+  const src = `<a href="${esc(tree(x))}" target="_blank" rel="noopener">${t.source}</a>`;
   const tool = x.type === "tool";
-  return `<div class="dos-banner"><span>审核说明书 · ${esc(ver(x))}</span><span class="st"><i class="dot ok"></i>已通过 Kiki 审核</span></div>
-    <div class="dos-h">${mark(x)}<div><h2>${esc(x.name)}</h2><span class="chips">${[x.system, x.perm, x.size].filter(Boolean).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</span></div></div>
+  return `<div class="dos-banner"><span>${t.notes} · ${esc(ver(x))}</span><span class="st"><i class="dot ok"></i>${t.passed}</span></div>
+    <div class="dos-h">${mark(x)}<div><h2>${esc(tr(x, "name"))}</h2><span class="chips">${["system", "perm", "size"].map((k) => tr(x, k)).filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</span></div></div>
     <div class="dos-b">
-      ${sec("怎么装", `<div class="d-box"><b>${tool ? "点「安装」，直接跳到 Kiki 里装" : "点「在 Kiki 里打开」，看过说明再装"}</b><p>${esc(x.prepare || "Kiki 会先列出它会做什么、会联系谁，你确认了才装上。")}</p><div class="d-acts">${go(x, true)}${tool ? "" : `<button type="button" class="btn" data-copy="${esc(x.id)}">复制链接</button>`}</div></div>`)}
-      ${sec("能让 Kiki 帮你做什么", `<p>${esc(x.description)}</p>`)}
+      ${sec(t.secInstall, `<div class="d-box"><b>${tool ? t.installTool : t.installAgent}</b><p>${esc(tr(x, "prepare") || t.prepare)}</p><div class="d-acts">${go(x, true)}${tool ? "" : `<button type="button" class="btn" data-copy="${esc(x.id)}">${t.copy}</button>`}</div></div>`)}
+      ${sec(t.secDo, `<p>${esc(tr(x, "description"))}</p>`)}
       ${x.preview ? `<img src="${esc(raw(x, x.preview))}" alt="">` : ""}
-      ${tool ? sec("能看什么、能改什么", `<div class="d-caps"><div><b>能看什么</b>${ul(x.reads)}</div><div class="off"><b>能改什么（你打开后）</b>${ul(x.writes)}</div></div>`) + sec("会联系哪些网站", `<div class="d-box"><p>${esc(x.net)}</p></div>`) : ""}
-      ${sec("审核与来源", kv([["作者", esc(x.author)], ["审核版本", `<span class="mono">${esc(ver(x))}</span>${x.reviewed ? `（${esc(x.reviewed)}）` : ""}`], ["系统要求", esc(x.requires)], ["源码", src]]))}
+      ${tool ? sec(t.secCaps, `<div class="d-caps"><div><b>${t.reads}</b>${ul(tr(x, "reads"))}</div><div class="off"><b>${t.writes}</b>${ul(tr(x, "writes"))}</div></div>`) + sec(t.secNet, `<div class="d-box"><p>${esc(tr(x, "net"))}</p></div>`) : ""}
+      ${sec(t.secFrom, kv([[t.author, esc(x.author)], [t.version, `<span class="mono">${esc(ver(x))}</span>${x.reviewed ? t.date(esc(x.reviewed)) : ""}`], [t.requires, esc(tr(x, "requires"))], [t.sourceKey, src]]))}
     </div>`;
 }
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 4000); }
+// 换语言：静态的字、标题、说明一起换，再重画清单（选中的、筛选、搜索都留着）
+function applyLang() {
+  t = TEXT[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = t.title;
+  $('meta[name="description"]').content = t.desc;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t[el.dataset.t]; });
+  $("#q").placeholder = t.searchHint; $("#q").setAttribute("aria-label", t.search);
+  $("#rail").setAttribute("aria-label", t.filters); $("#side").setAttribute("aria-label", t.notes);
+  $("#lang").textContent = lang === "en" ? "中文" : "English"; $("#lang").lang = lang === "en" ? "zh-CN" : "en";
+  if (items.length) render();
+  else if (failed) $("#mid").innerHTML = `<p class="empty">${t.loadFail}</p>`;
+}
+$("#lang").onclick = () => {
+  lang = lang === "en" ? "zh" : "en";
+  try { localStorage.setItem("lang", lang); } catch {}
+  const u = new URL(location.href); // 网址跟着换，复制给别人还是这种语言
+  if (lang === "zh") u.searchParams.set("lang", "zh"); else u.searchParams.delete("lang");
+  history.replaceState(null, "", u);
+  applyLang();
+};
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 4000); }
 
 document.addEventListener("click", (e) => {
   const at = (k) => e.target.closest(`[data-${k}]`);
   let b;
-  if (at("go")) { toast("正在打开 Kiki，浏览器问要不要打开时点允许"); b = at("sel"); if (b) { sel = b.dataset.sel; render(); } }
-  else if ((b = at("copy"))) navigator.clipboard?.writeText(tree(items.find((x) => x.id === b.dataset.copy))).then(() => toast("已复制，在 Kiki 的「导入一位协调者」里粘贴"), () => toast("复制不了，点「看源码」从地址栏复制"));
+  if (at("go")) { toast(t.opening); b = at("sel"); if (b) { sel = b.dataset.sel; render(); } }
+  else if ((b = at("copy"))) navigator.clipboard?.writeText(tree(items.find((x) => x.id === b.dataset.copy))).then(() => toast(t.copied), () => toast(t.copyFail));
   else if ((b = at("kind"))) { kind = b.dataset.kind; prep = sel = ""; render(); }
   else if ((b = at("prep"))) { prep = b.dataset.prep; render(); }
   else if (at("clear")) { prep = q = $("#q").value = ""; render(); }
@@ -406,9 +482,11 @@ document.addEventListener("click", (e) => {
 });
 $("#q").oninput = (e) => {
   q = e.target.value.trim().toLowerCase();
-  if (q && !shown().length) { const other = Object.keys(KINDS).find((k) => k !== kind), was = [kind, prep]; [kind, prep] = [other, ""]; if (!shown().length) [kind, prep] = was; } // 这一类没有、另一类有，就跳过去
+  if (q && !shown().length) { const other = KINDS.find((k) => k !== kind), was = [kind, prep]; [kind, prep] = [other, ""]; if (!shown().length) [kind, prep] = was; } // 这一类没有、另一类有，就跳过去
   render();
 };
+
+applyLang();
 
 const list = (a) => Array.isArray(a) && a.length && a.every((s) => typeof s === "string");
 const ok = {
@@ -417,10 +495,10 @@ const ok = {
   tool: (x) => /^[a-z0-9-]{1,40}$/.test(x.id) && /^https:\/\/github\.com\//.test(x.source || "") && x.version && list(x.reads) && list(x.writes),
 };
 fetch("store.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => {
-  items = (j.items || []).filter((x) => x && x.id && ok[x.type]?.(x));
+  items = (j.items || []).filter((x) => x && x.id && ok[x.type]?.(x)).map((x) => ({ ...x, en: Object.fromEntries(WORDS.filter((k) => ["reads", "writes"].includes(k) ? list(x.en?.[k]) : typeof x.en?.[k] === "string").map((k) => [k, x.en[k]])) }));
   if (!items.some((x) => x.type === kind)) kind = "agent";
   render();
-}).catch(() => { $("#mid").innerHTML = `<p class="empty">读不到清单，刷新一下试试</p>`; });
+}).catch(() => { failed = true; applyLang(); });
 </script>
 </body>
 </html>

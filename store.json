@@ -24,7 +24,25 @@
       "net": "不联网，只在你的电脑上读写。",
       "source": "https://github.com/PsychQuant/che-ical-mcp/tree/v1.25.0",
       "version": "1.25.0",
-      "reviewed": "2026-12-26"
+      "reviewed": "2026-12-26",
+      "en": {
+        "name": "Apple Calendar",
+        "description": "See your schedule and find free time. Turn on “Can change” to let it create and move events too.",
+        "prepare": "Kiki asks you to confirm, then downloads and installs it. When your Mac asks whether to allow access to your calendars, click Allow.",
+        "reads": [
+          "See events in every calendar",
+          "Search events and check for conflicts"
+        ],
+        "writes": [
+          "Create, edit and delete events"
+        ],
+        "prep": "Needs permission",
+        "perm": "View only by default",
+        "size": "About 28 MB",
+        "system": "Mac only",
+        "requires": "macOS 14 or later, Intel or Apple silicon",
+        "net": "None. It only reads and writes on your computer."
+      }
     },
     {
       "id": "reminders",
@@ -48,7 +66,25 @@
       "net": "不联网，只在你的电脑上读写。",
       "source": "https://github.com/PsychQuant/che-ical-mcp/tree/v1.25.0",
       "version": "1.25.0",
-      "reviewed": "2026-12-26"
+      "reviewed": "2026-12-26",
+      "en": {
+        "name": "Apple Reminders",
+        "description": "See what's due today. Turn on “Can change” to let it add reminders and tick off finished ones too.",
+        "prepare": "Kiki asks you to confirm, then downloads and installs it. When your Mac asks whether to allow access to your reminders, click Allow.",
+        "reads": [
+          "See reminders in every list",
+          "Search reminders and see tags"
+        ],
+        "writes": [
+          "Create, edit, complete and delete reminders"
+        ],
+        "prep": "Needs permission",
+        "perm": "View only by default",
+        "size": "About 28 MB",
+        "system": "Mac only",
+        "requires": "macOS 14 or later, Intel or Apple silicon",
+        "net": "None. It only reads and writes on your computer."
+      }
     },
     {
       "id": "banjia",
@@ -59,7 +95,11 @@
       "repo": "lkyxuan/kiki-plugin-move",
       "path": "搬家宝",
       "ref": "69aa02069b70ded469482d5be7acc4e828e0e299",
-      "preview": "preview.png"
+      "preview": "preview.png",
+      "en": {
+        "name": "AI Move Expert",
+        "description": "Gathers your Claude and Codex memories, chats, skills, instructions and connectors into one folder, writes handoff notes, and moves you to a new AI. Gathering works offline, uses no tokens and leaves out login credentials. Its own screens are in Chinese."
+      }
     }
   ]
 }

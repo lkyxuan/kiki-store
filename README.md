@@ -11,6 +11,8 @@
 
 外观不再从这里装。
 
+网页有英文和中文，默认英文，右上角切换，选过会记住。要直接给人中文页，发 `?lang=zh` 的链接。
+
 ## 上架协调者
 
 1. 把你的协调者放在一个**公开**的 GitHub 仓库（可以是仓库里的一个文件夹）。
@@ -24,6 +26,7 @@
   "name": "名字",
   "author": "你的名字",
   "description": "一句话介绍（160 字以内）",
+  "en": { "name": "English name", "description": "One-sentence description in English" },
   "repo": "你的账号/你的仓库",
   "path": "仓库里的子文件夹，放在根目录就不写",
   "ref": "40 位 commit SHA",
@@ -31,6 +34,7 @@
 }
 ```
 
+- `en`：英文页上显示的字，名字和介绍都要写；没写的那项会显示中文。工具的 `prepare`、`reads`、`writes`、`prep`、`perm`、`size`、`system`、`requires`、`net` 也写一份英文放在这里。仓库、版本这些写在 `en` 里不算数。
 - `ref`：必须是**完整的 commit SHA**，不能写分支名。Kiki 装的永远是审核过的这一版，作者之后改仓库不会悄悄影响别人。要发新版，提 PR 改 `ref`。
 - `preview`：缩略图，约 192×124，路径相对 `path`；可以不写。
 
