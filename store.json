@@ -3,64 +3,9 @@
   "format": 1,
   "items": [
     {
-      "id": "ai-girls",
-      "type": "theme",
-      "kind": "decor",
-      "name": "AI 娘",
-      "author": "ZipZipPipe 等",
-      "description": "装饰：总览卡片右侧放各家 AI 娘的半身立绘（Claude、DeepSeek、GPT、Gemini 等 13 位），叠在浅色、深色、SAO 等任何外观上，仅限非商业使用",
-      "repo": "lkyxuan/kiki-theme-ai-girls",
-      "path": "ai-girls",
-      "ref": "86f10086261d690f0c2a6293524caec80fdad32b",
-      "preview": "preview.png"
-    },
-    {
-      "id": "sao",
-      "type": "theme",
-      "name": "SAO",
-      "author": "0xmiracle",
-      "description": "亮色游戏界面风格：半透明白面板、橙色选中、圆形按钮、斜切血条",
-      "repo": "lkyxuan/kiki-theme-sao",
-      "ref": "00d42bd3c1b3c1c2a3b4da84f98931a76b0ea0cd",
-      "preview": "preview.png"
-    },
-    {
-      "id": "tower",
-      "type": "theme",
-      "name": "指挥塔",
-      "author": "0xmiracle",
-      "description": "纯黑底、白色竖眼、黄灯：成员头像是一盏灯（以前是 Kiki 内置外观）",
-      "repo": "lkyxuan/kiki-store",
-      "path": "themes/tower",
-      "ref": "336687772b65ac4b0aa7120a4dbe89d581a0c0b0",
-      "preview": "preview.png"
-    },
-    {
-      "id": "eyes",
-      "type": "theme",
-      "name": "眼睛",
-      "author": "0xmiracle",
-      "description": "全黄底、黑字、胶囊按钮：成员头像是黄底黑眼的圆脸（以前是 Kiki 内置外观）",
-      "repo": "lkyxuan/kiki-store",
-      "path": "themes/eyes",
-      "ref": "336687772b65ac4b0aa7120a4dbe89d581a0c0b0",
-      "preview": "preview.png"
-    },
-    {
-      "id": "sticker",
-      "type": "theme",
-      "name": "贴纸",
-      "author": "0xmiracle",
-      "description": "白底、粗黑描边、错位硬阴影、黄色顶栏，像贴纸本（以前是 Kiki 内置外观）",
-      "repo": "lkyxuan/kiki-store",
-      "path": "themes/sticker",
-      "ref": "336687772b65ac4b0aa7120a4dbe89d581a0c0b0",
-      "preview": "preview.png"
-    },
-    {
       "id": "banjia",
-      "type": "bao",
-      "name": "搬家宝",
+      "type": "agent",
+      "name": "搬家专家",
       "author": "0xmiracle",
       "description": "把 Claude 和 Codex 的记忆、聊天、Skill、指令、连接器收进一个文件夹，写交接文档，搬到新的 AI。收家当不联网、不花 token，不带登录凭证。",
       "repo": "lkyxuan/kiki-plugin-move",
