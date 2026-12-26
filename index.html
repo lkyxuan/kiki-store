@@ -4,107 +4,423 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiki 人才库</title>
-<meta name="description" content="给 Kiki 用的协调者，点一下在 Kiki 里装上。">
+<meta name="description" content="给 Kiki 用的工具和协调者，都由 Kiki 审过，点一下跳到 Kiki 里装上。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-9 32 32)'%3E%3Crect x='7' y='7' width='50' height='50' rx='13' fill='%23fd890c'/%3E%3Crect x='21' y='21' width='8' height='22' rx='4' fill='%23131419'/%3E%3Crect x='35' y='21' width='8' height='22' rx='4' fill='%23131419'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  :root {
-    --bg: #f5f5f3; --card: #fff; --text: #1d1d1b; --muted: #6f6e69; --line: rgba(0,0,0,.09);
-    --accent: #5b6cf0; --on-accent: #fff; --fill: rgba(0,0,0,.05); --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1c1c1e; --card: #2a2a2d; --text: #f2f2f0; --muted: #a1a09b; --line: rgba(255,255,255,.1); --accent: #7d8bf6; --fill: rgba(255,255,255,.07); --shadow: none; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
-  header { padding: 48px 0 24px; }
-  header h1 { margin: 0; font-size: 30px; letter-spacing: .01em; }
-  header p { margin: 6px 0 0; color: var(--muted); }
-  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
-  .bar input { flex: 1; min-width: 180px; font: inherit; font-size: 14px; min-height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none; }
-  .bar input:focus { border-color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-  .item { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-  .pic { aspect-ratio: 192 / 124; background: var(--fill) center / cover no-repeat; display: grid; place-items: center; font-size: 38px; border-bottom: 1px solid var(--line); }
-  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
-  .body b { font-size: 16px; }
-  .by { font-size: 12.5px; color: var(--muted); }
-  .desc { font-size: 13.5px; color: var(--muted); flex: 1; margin-top: 2px; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; font-size: 12.5px; }
-  .open { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent) !important; font-size: 13.5px; font-weight: 500; text-decoration: none !important; }
-  .acts a { white-space: nowrap; }
-  .acts .src { margin-left: auto; }
-  .empty { color: var(--muted); padding: 24px 0; }
-  .help { margin-top: 40px; padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-  .help b { color: var(--text); }
-  .help p { margin: 6px 0 0; }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 10px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .toast.on { opacity: 1; }
+/* 样子照 kiki-pro 的 Gemini 样稿 design/pages/store-tools.html 版本 2「分栏清单」（用户 2026-12-26 选）；令牌跟 Kiki 界面规范一致 */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --fs-meta: 12px;  --lh-meta: 16px;
+  --fs-small: 13px; --lh-small: 18px;
+  --fs-list: 14px;  --lh-list: 20px;
+  --fs-body: 15px;  --lh-body: 24px;
+  --fs-title: 20px; --lh-title: 28px;
+
+  /* 控件高度三档 */
+  --h-sm: 24px;
+  --h-md: 32px;
+  --h-lg: 44px;
+
+  /* 间距八档（4 的倍数） */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+
+  /* 形状（墨 compact） */
+  --r-card: 8px;
+  --r-ctrl: 4px;
+  --r-btn: 4px;
+  --r-sm: 3px;
+  --r-pill: 999px;
+  --a-head: 48px;
+  --mo-tint: 80ms; --mo-move: 140ms; --mo-ease: cubic-bezier(.2, 0, 0, 1); --mo-nudge: 2px;
+}
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --side: #FFFFFF;
+  --head: #FFFFFF;
+  --grouped: #F7F7F8;
+  --card: #F5F5F6;
+  --raised: #FFFFFF;
+  --obj-bg: #FAFAFB;
+  --fill: #EFEFF1;
+  --line: rgba(12, 12, 14, .08);
+  --line-strong: rgba(12, 12, 14, .16);
+  --line-focus: rgba(12, 12, 14, .38);
+  --divider: rgba(12, 12, 14, .09);
+  --text: #0C0C0E;
+  --muted: #4A4A50;
+  --faint: #66666B;
+  --hover: rgba(12, 12, 14, .04);
+  --active: rgba(12, 12, 14, .075);
+  --accent: #131419;
+  --accent-hover: #2A2C35;
+  --accent-soft: rgba(19, 20, 25, .07);
+  --on-accent: #FFFFFF;
+  --wait: #FD890C;
+  --wait-text: #A14A00;
+  --on-wait: #131419;
+  --ok: #166E3B;
+  --warn: #7E5700;
+  --err: #B82921;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: 0 16px 44px rgba(12, 12, 14, .14), 0 0 0 1px rgba(12, 12, 14, .10);
+  --scrim: rgba(12, 12, 14, .30);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --side: #000000;
+  --head: #000000;
+  --grouped: #0A0A0B;
+  --card: #111113;
+  --raised: #171719;
+  --obj-bg: #0D0E12;
+  --fill: #131419;
+  --line: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .16);
+  --line-focus: rgba(255, 255, 255, .36);
+  --divider: rgba(255, 255, 255, .09);
+  --text: #F5F5F7;
+  --muted: #A6A6AC;
+  --faint: #8A8A8E;
+  --hover: rgba(255, 255, 255, .05);
+  --active: rgba(255, 255, 255, .095);
+  --accent: #FAFAFA;
+  --accent-hover: #E0E0E4;
+  --accent-soft: rgba(255, 255, 255, .10);
+  --on-accent: #131419;
+  --wait: #FD890C;
+  --wait-text: #FD890C;
+  --on-wait: #131419;
+  --ok: #46C478;
+  --warn: #E0B146;
+  --err: #F47067;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: 0 20px 56px rgba(0, 0, 0, .84), 0 0 0 1px rgba(255, 255, 255, .13);
+  --scrim: rgba(0, 0, 0, .68);
+}
+}
+@media (prefers-reduced-motion: reduce) { :root { --mo-tint: 0ms; --mo-move: 0ms; --mo-nudge: 0px; } }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: var(--fs-list)/var(--lh-list) var(--font); -webkit-font-smoothing: antialiased; }
+p, h1, h2, ul { margin: 0; }
+a { color: inherit; text-underline-offset: 2px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 1px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.btn {
+  appearance: none; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-1); flex: none;
+  height: var(--h-md); padding: 0 var(--sp-3); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent;
+  color: var(--text); font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background var(--mo-tint) var(--mo-ease), border-color var(--mo-tint) var(--mo-ease), color var(--mo-tint) var(--mo-ease), transform var(--mo-tint) var(--mo-ease);
+}
+.btn:hover:not(:disabled) { background: var(--hover); border-color: var(--line-focus); }
+.btn:active:not(:disabled) { background: var(--active); transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.btn.btn-text { border-color: transparent; color: var(--muted); }
+.btn.btn-text:hover:not(:disabled) { border-color: transparent; color: var(--text); background: var(--hover); }
+.btn.sm { height: var(--h-sm); padding: 0 var(--sp-2); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+.tabs { --tabs-h: var(--a-head); display: flex; align-items: center; gap: var(--sp-4); height: var(--tabs-h); min-width: 0; border-bottom: 1px solid var(--line); }
+.tab {
+  appearance: none; position: relative; display: inline-flex; align-items: center; gap: var(--sp-1); flex: none;
+  height: var(--h-sm); padding: 0 var(--sp-1); border: 0; background: transparent;
+  color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: color var(--mo-tint) var(--mo-ease);
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); font-weight: 600; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc((var(--h-sm) - var(--tabs-h)) / 2); height: 2px; background: var(--accent); }
+.tab small { font-family: var(--mono); font-size: var(--fs-meta); color: var(--faint); font-variant-numeric: tabular-nums; font-weight: 400; }
+
+.in {
+  box-sizing: border-box; height: var(--h-md); min-width: 0; padding: 0 var(--sp-3);
+  border: 1px solid var(--line-strong); border-radius: var(--r-ctrl); background: var(--raised); color: var(--text);
+  font-size: var(--fs-small); line-height: var(--lh-small);
+  transition: border-color var(--mo-tint) var(--mo-ease);
+}
+.in:focus { outline: none; border-color: var(--line-focus); }
+.in::placeholder { color: var(--faint); }
+
+/* 状态小圆点与短标签（克制：无彩底、无彩框） */
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--faint); opacity: .55; flex: none; }
+.dot.ok { background: var(--ok); opacity: 1; }
+.st { display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); white-space: nowrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; height: 20px; padding: 0 var(--sp-2);
+  border: 1px solid var(--line); border-radius: var(--r-sm); background: transparent;
+  font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); white-space: nowrap;
+}
+.mark {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--raised); color: var(--muted);
+}
+.mark.sm { width: 32px; height: 32px; border-radius: var(--r-ctrl); }
+.mark svg { width: 20px; height: 20px; }
+.mark.sm svg { width: 16px; height: 16px; }
+
+.top { flex: none; display: flex; align-items: center; gap: var(--sp-4); height: var(--a-head); padding: 0 var(--sp-5); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body); font-weight: 600; white-space: nowrap; }
+.brand svg { width: 22px; height: 22px; }
+.top > p { color: var(--faint); font-size: var(--fs-meta); white-space: nowrap; }
+.top .tabs { border-bottom: 0; }
+.top .in { flex: 0 1 420px; margin: 0 auto; }
+.bench { flex: 1 1 auto; min-height: 0; display: flex; }
+.foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); background: var(--obj-bg); font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); }
+.rail {
+  width: 224px; flex: none; display: flex; flex-direction: column; gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-3); border-right: 1px solid var(--line); background: var(--obj-bg);
+  overflow-y: auto;
+}
+.rail-sec { display: flex; flex-direction: column; gap: 2px; }
+.rail-h { padding: var(--sp-1) var(--sp-2) var(--sp-1); font-size: var(--fs-meta); font-weight: 600; color: var(--faint); }
+.rail-item {
+  appearance: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+  height: var(--h-md); padding: 0 var(--sp-2); border: 0; border-radius: var(--r-ctrl); background: transparent;
+  color: var(--muted); font-size: var(--fs-small); text-align: left; cursor: pointer;
+  transition: background var(--mo-tint) var(--mo-ease), color var(--mo-tint) var(--mo-ease);
+}
+.rail-item:hover { background: var(--hover); color: var(--text); }
+.rail-item:hover > span:first-child { transform: translateX(var(--mo-nudge)); }
+.rail-item > span:first-child { display: inline-flex; align-items: center; gap: var(--sp-2); transition: transform var(--mo-move) var(--mo-ease); }
+.rail-item.on { background: var(--active); color: var(--text); font-weight: 600; }
+.rail-item small { font-family: var(--mono); font-size: var(--fs-meta); color: var(--faint); font-variant-numeric: tabular-nums; }
+.rail-box {
+  margin-top: auto; padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-card);
+  background: var(--bg); display: flex; flex-direction: column; gap: var(--sp-2);
+  font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted);
+}
+.rail-box b { color: var(--text); font-weight: 600; }
+
+.mid { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg); }
+.mid-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.mid-bar-l { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+.mid-bar-l h2 { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; white-space: nowrap; }
+.mid-bar-l small { font-size: var(--fs-meta); color: var(--faint); white-space: nowrap; }
+
+.col-head {
+  display: grid; grid-template-columns: minmax(220px, 2.2fr) minmax(130px, 1.1fr) 92px 132px 104px;
+  align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-5);
+  border-bottom: 1px solid var(--line); background: var(--obj-bg);
+  font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--faint); font-weight: 500;
+}
+.list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.row {
+  display: grid; grid-template-columns: minmax(220px, 2.2fr) minmax(130px, 1.1fr) 92px 132px 104px;
+  align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5);
+  border-bottom: 1px solid var(--line); background: var(--bg); cursor: pointer;
+  transition: background var(--mo-tint) var(--mo-ease);
+}
+.row:hover { background: var(--hover); }
+.row.on { background: var(--card); }
+.cell-main { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+.cell-t { display: flex; flex-direction: column; min-width: 0; }
+.cell-t b { font-size: var(--fs-list); line-height: var(--lh-list); font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell-t span { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell-prep { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: var(--fs-meta); color: var(--muted); }
+.cell-prep small { color: var(--faint); font-size: var(--fs-meta); }
+.cell-size { font-family: var(--mono); font-size: var(--fs-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cell-st { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cell-act { display: flex; justify-content: flex-end; }
+
+/* 右侧常驻审核档案（版本 2） */
+.dossier {
+  width: 500px; flex: none; display: flex; flex-direction: column; min-height: 0;
+  border-left: 1px solid var(--line); background: var(--bg);
+}
+.dos-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); background: var(--obj-bg);
+  font-size: var(--fs-meta); color: var(--muted);
+}
+
+
+.row { width: 100%; border-width: 0 0 1px; }
+.cell-pick { appearance: none; display: flex; align-items: center; gap: var(--sp-3); min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.dos-h { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
+.dos-h h2 { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; }
+.dos-h > div { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.dos-h .chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.dos-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-4) var(--sp-5) var(--sp-6); font-size: var(--fs-small); line-height: 20px; color: var(--muted); }
+.dos-b img { max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-card); }
+.d-sec { display: flex; flex-direction: column; gap: var(--sp-2); }
+.d-box b { color: var(--text); font-weight: 600; }
+.d-caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.d-caps > div { padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--obj-bg); }
+.d-caps > .off { opacity: .52; }
+.d-caps b { display: block; color: var(--text); font-size: var(--fs-meta); line-height: var(--lh-meta); margin-bottom: var(--sp-1); }
+.d-caps ul { padding-left: var(--sp-4); display: flex; flex-direction: column; gap: 2px; }
+.d-kv { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--obj-bg); overflow: hidden; }
+.d-kv-row:first-child { border-top: 0; }
+.d-kv-row span:first-child { color: var(--faint); font-size: var(--fs-meta); flex: none; }
+.d-kv-row span:last-child { color: var(--text); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.d-domains { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-1); }
+.d-acts { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-1); }
+.d-note { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--faint); }
+.d-sec-h {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: var(--h-sm);
+  font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 600; color: var(--faint);
+}
+.d-box {
+  display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--r-card); background: var(--obj-bg);
+}
+.d-kv-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3); border-top: 1px solid var(--line); font-size: var(--fs-small);
+}
+.empty { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-8) var(--sp-4); color: var(--muted); font-size: var(--fs-small); text-align: center; }
+.empty b { color: var(--text); font-size: var(--fs-body); }
+.toast { position: fixed; left: 50%; bottom: var(--sp-7); z-index: 10; max-width: calc(100% - 32px); transform: translateX(-50%); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-card); background: var(--accent); color: var(--on-accent); font-size: var(--fs-small); opacity: 0; transition: opacity var(--mo-move); pointer-events: none; }
+.toast.on { opacity: 1; }
+@media (max-width: 1800px) { .dossier { width: 420px; } }
+@media (max-width: 1440px) {
+  .top > p { display: none; }
+  .rail { width: 196px; }
+  .dossier { width: 372px; }
+  .col-head, .row { grid-template-columns: minmax(160px, 2fr) 128px 104px; padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  :is(.col-head, .row) > :is(:nth-child(3), :nth-child(4)) { display: none; }
+}
+/* 窄屏（平板、手机）：上下排，整页一起滚 */
+@media (max-width: 1000px) {
+  html, body { height: auto; }
+  .top { flex-wrap: wrap; height: auto; padding: var(--sp-2) var(--sp-4); }
+  .top .in { flex: 1 1 100%; margin: 0; }
+  .bench { flex-direction: column; }
+  .rail { display: none; }
+  .dossier { width: auto; border-left: 0; }
+  .list, .dos-b { overflow: visible; }
+  .foot { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .mid-bar small, :is(.col-head, .row) > :nth-child(2) { display: none; }
+  .col-head, .row { grid-template-columns: minmax(0, 1fr) auto; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Kiki 人才库</h1>
-    <p>大家做的协调者。点「在 Kiki 里打开」，回到 Kiki 确认一下就装上。</p>
-  </header>
-  <div class="bar">
-    <input type="search" id="q" placeholder="搜名字、作者、介绍" aria-label="搜索">
-  </div>
-  <div id="list" class="empty">读取中…</div>
-  <div class="help">
-    <b>点了没反应？</b>
-    <p>要先在这台电脑上装好 <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> 并打开过一次。也可以点「复制链接」，在 Kiki 的「导入一位协调者」里粘贴。</p>
-    <b style="display:block;margin-top:14px">想上架自己做的？</b>
-    <p>给 <a href="https://github.com/lkyxuan/kiki-store">kiki-store</a> 提一个 PR，在 store.json 里加一条，审核通过就会出现在这里。写法见仓库 README。</p>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
+<header class="top">
+  <h1 class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-9 32 32)"><rect x="7" y="7" width="50" height="50" rx="13" fill="#fd890c"/><rect x="21" y="21" width="8" height="22" rx="4" fill="#131419"/><rect x="35" y="21" width="8" height="22" rx="4" fill="#131419"/></g></svg>Kiki 人才库</h1>
+  <p>只收录经 Kiki 审核的工具与协调者</p>
+  <div class="tabs" role="tablist" id="kinds"></div>
+  <input class="in" type="search" id="q" placeholder="搜想让 Kiki 做的事，例如：日历、提醒、搬家" aria-label="搜索" autocomplete="off">
+  <a class="btn" href="https://github.com/lkyxuan/kiki-store/discussions" target="_blank" rel="noopener">提想要的工具</a>
+</header>
+<main class="bench">
+  <aside class="rail" id="rail" aria-label="筛选"></aside>
+  <section class="mid" id="mid"><p class="empty">读取中…</p></section>
+  <aside class="dossier" id="side" aria-label="审核说明书" hidden></aside>
+</main>
+<footer class="foot">
+  <span>点了没反应？先在这台电脑上装好 <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> 并打开过一次；提示没有这个工具，就把 Kiki 更新到最新版。</span>
+  <span>想上架自己做的协调者？写法见<a href="https://github.com/lkyxuan/kiki-store#readme">仓库说明</a></span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
-let items = [];
+const ICONS = {
+  calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3v3H8z"/></svg>`,
+  reminders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="1.5"/><path d="M11 7h9"/><circle cx="6.5" cy="12" r="1.5"/><path d="M11 12h9"/><circle cx="6.5" cy="17" r="1.5"/><path d="M11 17h9"/></svg>`,
+  agent: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg>`,
+};
+const KINDS = { tool: "工具", agent: "协调者" };
+let items = [], kind = "tool", prep = "", sel = "", q = "";
 
-function link(x) {
-  const q = new URLSearchParams({ type: x.type, repo: x.repo, ref: x.ref });
-  if (x.path) q.set("path", x.path);
-  return "kiki://install?" + q.toString();
-}
-const tree = (x) => `https://github.com/${x.repo}/tree/${x.ref}${x.path ? "/" + enc(x.path) : ""}`;
+// 工具只带一个名字：装什么、哪个版本由 Kiki 自己的名单定
+const link = (x) => {
+  if (x.type === "tool") return "kiki://install?" + new URLSearchParams({ type: "tool", id: x.id });
+  const p = new URLSearchParams({ type: x.type, repo: x.repo, ref: x.ref });
+  if (x.path) p.set("path", x.path);
+  return "kiki://install?" + p;
+};
+const tree = (x) => x.type === "tool" ? x.source : `https://github.com/${x.repo}/tree/${x.ref}${x.path ? "/" + enc(x.path) : ""}`;
 const raw = (x, f) => `https://raw.githubusercontent.com/${x.repo}/${x.ref}/${enc(x.path ? x.path + "/" + f : f)}`;
+const ver = (x) => x.type === "tool" ? x.version : x.ref.slice(0, 7);
+const mark = (x, sm) => `<span class="mark${sm ? " sm" : ""}" aria-hidden="true">${ICONS[x.id] || ICONS.agent}</span>`;
+const go = (x, big) => `<a class="btn primary${big ? "" : " sm"}" href="${esc(link(x))}" data-go>${x.type === "tool" ? "安装" : "在 Kiki 里打开"}</a>`;
+const ul = (a) => `<ul>${a.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+
+const shown = () => items.filter((x) => x.type === kind && (!prep || x.prep === prep) && (!q || [x.name, x.author, x.description, ...(x.reads || []), ...(x.writes || [])].join(" ").toLowerCase().includes(q)));
 
 function render() {
-  const q = $("#q").value.trim().toLowerCase();
-  const list = items.filter((x) => (!q || [x.name, x.author, x.description].join(" ").toLowerCase().includes(q)));
-  const box = $("#list");
-  if (!list.length) { box.className = "empty"; box.textContent = items.length ? "没找到" : "人才库里还没有东西"; return; }
-  box.className = "grid";
-  box.innerHTML = list.map((x, i) => {
-    const pic = x.preview ? ` style="background-image:url('${esc(raw(x, x.preview))}')"` : "";
-    const icon = x.preview ? "" : "🤖";
-    return `<div class="item"><div class="pic"${pic}>${icon}</div><div class="body">
-      <b>${esc(x.name)}</b><span class="by">${esc(x.author)}</span>
-      <span class="desc">${esc(x.description)}</span>
-      <div class="acts"><a class="open" href="${esc(link(x))}">在 Kiki 里打开</a><a href="#" data-copy="${i}">复制链接</a><a class="src" href="${esc(tree(x))}" target="_blank" rel="noopener">源码 ↗</a></div>
-    </div></div>`;
-  }).join("");
-  box.querySelectorAll("[data-copy]").forEach((a) => a.onclick = (e) => {
-    e.preventDefault();
-    const x = list[+a.dataset.copy];
-    navigator.clipboard?.writeText(tree(x)).then(() => toast("已复制"), () => toast("复制不了，长按「源码」复制"));
-  });
+  const all = items.filter((x) => x.type === kind), list = shown(), cur = list.find((x) => x.id === sel) || list[0];
+  $("#kinds").innerHTML = Object.entries(KINDS).map(([k, n]) => `<button type="button" class="tab" role="tab" aria-selected="${k === kind}" data-kind="${k}">${n} <small>${items.filter((x) => x.type === k).length}</small></button>`).join("");
+  const rail = (v, n, c) => `<button type="button" class="rail-item${prep === v ? " on" : ""}" data-prep="${esc(v)}" aria-pressed="${prep === v}"><span>${esc(n)}</span><small>${c}</small></button>`;
+  const preps = [...new Set(all.map((x) => x.prep).filter(Boolean))];
+  $("#rail").innerHTML = `<div class="rail-sec"><div class="rail-h">查看</div>${rail("", "全部已审核", all.length)}</div>
+    ${preps.length ? `<div class="rail-sec"><div class="rail-h">按准备工作</div>${preps.map((p) => rail(p, p, all.filter((x) => x.prep === p).length)).join("")}</div>` : ""}
+    <div class="rail-box"><b>怎么审的</b><span>工具逐版看过源码和联网情况，锁定版本，下载对不上就不装。没审过的不会出现在这里。</span></div>`;
+  $("#mid").innerHTML = `<div class="mid-bar"><div class="mid-bar-l"><h2>审核通过的${KINDS[kind]}</h2><small>共 ${list.length} 项，点一行在右边看清楚再装</small></div></div>
+    ${list.length ? `<div class="col-head"><span>${KINDS[kind]}与用途</span><span>准备与权限</span><span>大小</span><span>系统</span><span></span></div>
+    <div class="list">${list.map((x) => `<div class="row${x === cur ? " on" : ""}" data-sel="${esc(x.id)}">
+      <button type="button" class="cell-pick" aria-pressed="${x === cur}">${mark(x, true)}<span class="cell-t"><b>${esc(x.name)}</b><span>${esc(x.description)}</span></span></button>
+      <span class="cell-prep"><span>${esc(x.prep || "不用准备")}</span><small>${esc(x.perm || "装之前先看说明")}</small></span>
+      <span class="cell-size">${esc(x.size || "很小")}</span><span class="cell-prep">${esc(x.system || "有 Kiki 就行")}</span><span class="cell-act">${go(x)}</span></div>`).join("")}</div>`
+    : `<div class="empty"><b>没有找到审核过的${KINDS[kind]}</b><p>没审过的不会出现在这里，可以提一个想要的。</p><button type="button" class="btn" data-clear>清空筛选</button></div>`}`;
+  $("#side").hidden = !cur;
+  $("#side").innerHTML = cur ? side(cur) : "";
 }
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600); }
+function side(x) {
+  const sec = (h, body, right = "") => `<section class="d-sec"><div class="d-sec-h"><span>${h}</span>${right}</div>${body}</section>`;
+  const kv = (rows) => `<div class="d-kv">${rows.filter((r) => r[1]).map(([k, v]) => `<div class="d-kv-row"><span>${k}</span><span>${v}</span></div>`).join("")}</div>`;
+  const src = `<a href="${esc(tree(x))}" target="_blank" rel="noopener">看源码 ↗</a>`;
+  const tool = x.type === "tool";
+  return `<div class="dos-banner"><span>审核说明书 · ${esc(ver(x))}</span><span class="st"><i class="dot ok"></i>已通过 Kiki 审核</span></div>
+    <div class="dos-h">${mark(x)}<div><h2>${esc(x.name)}</h2><span class="chips">${[x.system, x.perm, x.size].filter(Boolean).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</span></div></div>
+    <div class="dos-b">
+      ${sec("怎么装", `<div class="d-box"><b>${tool ? "点「安装」，直接跳到 Kiki 里装" : "点「在 Kiki 里打开」，看过说明再装"}</b><p>${esc(x.prepare || "Kiki 会先列出它会做什么、会联系谁，你确认了才装上。")}</p><div class="d-acts">${go(x, true)}${tool ? "" : `<button type="button" class="btn" data-copy="${esc(x.id)}">复制链接</button>`}</div></div>`)}
+      ${sec("能让 Kiki 帮你做什么", `<p>${esc(x.description)}</p>`)}
+      ${x.preview ? `<img src="${esc(raw(x, x.preview))}" alt="">` : ""}
+      ${tool ? sec("能看什么、能改什么", `<div class="d-caps"><div><b>能看什么</b>${ul(x.reads)}</div><div class="off"><b>能改什么（你打开后）</b>${ul(x.writes)}</div></div>`) + sec("会联系哪些网站", `<div class="d-box"><p>${esc(x.net)}</p></div>`) : ""}
+      ${sec("审核与来源", kv([["作者", esc(x.author)], ["审核版本", `<span class="mono">${esc(ver(x))}</span>${x.reviewed ? `（${esc(x.reviewed)}）` : ""}`], ["系统要求", esc(x.requires)], ["源码", src]]))}
+    </div>`;
+}
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 4000); }
 
-$("#q").oninput = render;
-
-fetch("store.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => {
-  // 和 Kiki 里的校验一致：锁 commit、仓库名合规；写错的条目跳过
-  items = (j.items || []).filter((x) => x && x.type === "agent" && x.id && /^[\w.-]+\/[\w.-]+$/.test(x.repo || "") && /^[0-9a-f]{40}$/.test(x.ref || "") && !(x.path || "").split("/").some((p) => p === ".." || p.startsWith(".")));
+document.addEventListener("click", (e) => {
+  const at = (k) => e.target.closest(`[data-${k}]`);
+  let b;
+  if (at("go")) { toast("正在打开 Kiki，浏览器问要不要打开时点允许"); b = at("sel"); if (b) { sel = b.dataset.sel; render(); } }
+  else if ((b = at("copy"))) navigator.clipboard?.writeText(tree(items.find((x) => x.id === b.dataset.copy))).then(() => toast("已复制，在 Kiki 的「导入一位协调者」里粘贴"), () => toast("复制不了，点「看源码」从地址栏复制"));
+  else if ((b = at("kind"))) { kind = b.dataset.kind; prep = sel = ""; render(); }
+  else if ((b = at("prep"))) { prep = b.dataset.prep; render(); }
+  else if (at("clear")) { prep = q = $("#q").value = ""; render(); }
+  else if ((b = at("sel"))) { sel = b.dataset.sel; render(); if (matchMedia("(max-width: 1000px)").matches) $("#side").scrollIntoView({ behavior: "smooth" }); }
+});
+$("#q").oninput = (e) => {
+  q = e.target.value.trim().toLowerCase();
+  if (q && !shown().length) { const other = Object.keys(KINDS).find((k) => k !== kind), was = [kind, prep]; [kind, prep] = [other, ""]; if (!shown().length) [kind, prep] = was; } // 这一类没有、另一类有，就跳过去
   render();
-}).catch(() => { $("#list").textContent = "读不到人才库清单，刷新一下试试"; });
+};
+
+const list = (a) => Array.isArray(a) && a.length && a.every((s) => typeof s === "string");
+const ok = {
+  // 和 Kiki 里的校验一致：锁 commit、仓库名合规；写错的条目跳过
+  agent: (x) => /^[\w.-]+\/[\w.-]+$/.test(x.repo || "") && /^[0-9a-f]{40}$/.test(x.ref || "") && !(x.path || "").split("/").some((p) => p === ".." || p.startsWith(".")),
+  tool: (x) => /^[a-z0-9-]{1,40}$/.test(x.id) && /^https:\/\/github\.com\//.test(x.source || "") && x.version && list(x.reads) && list(x.writes),
+};
+fetch("store.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => {
+  items = (j.items || []).filter((x) => x && x.id && ok[x.type]?.(x));
+  if (!items.some((x) => x.type === kind)) kind = "agent";
+  render();
+}).catch(() => { $("#mid").innerHTML = `<p class="empty">读不到清单，刷新一下试试</p>`; });
 </script>
 </body>
 </html>

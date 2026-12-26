@@ -2,11 +2,16 @@
 
 [Kiki](https://github.com/lkyxuan/kiki) 的人才库：**https://lkyxuan.github.io/kiki-store/**
 
-网站就是这个仓库里的 `index.html`，读 `store.json` 列出每位协调者。点「在 Kiki 里打开」会拉起 Kiki（`kiki://install?...`），先看清它会做什么，确认后才装上。
+网站就是这个仓库里的 `index.html`，读 `store.json` 列出工具和协调者。点「安装」或「在 Kiki 里打开」会直接跳到 Kiki（`kiki://install?...`），先看清它会做什么，确认后才装上，不用自己下载。
 
-现在只上架协调者（`"type": "agent"`）：一个文件夹，里面有 `AGENTS.md` 和 `skills/`。外观不再从这里装。
+上架两类：
 
-## 上架
+- **工具**（`"type": "tool"`）：装在你电脑上的程序，比如苹果日历。只放 Kiki 审过源码的那一版。
+- **协调者**（`"type": "agent"`）：一个文件夹，里面有 `AGENTS.md` 和 `skills/`。
+
+外观不再从这里装。
+
+## 上架协调者
 
 1. 把你的协调者放在一个**公开**的 GitHub 仓库（可以是仓库里的一个文件夹）。
 2. Fork 这个仓库，在 `store.json` 的 `items` 里加一条，提 PR。
@@ -32,6 +37,14 @@
 ### 审核看什么
 
 说明里写清楚它负责什么、会联系哪些网站；没有可疑的命令或要密钥的地方。
+
+## 工具怎么上架
+
+工具由 Kiki 这边审过再上架，不收 PR 直接加；想要哪个，去 [Discussions](../../discussions) 提。
+
+- 链接只带名字（`kiki://install?type=tool&id=calendar`）。装什么、哪个版本、文件的校验和都写在 Kiki 自己的程序里，这里的 `version`、`size` 只是给人看的说明，改了也装不到别的东西。
+- 上架顺序：先发带这个工具的 Kiki，再在 `store.json` 加一条，不然旧版 Kiki 会提示没有这个工具。
+- 换版本时，这里的 `version`、`source`、`reviewed` 跟 Kiki 里锁定的一起改。
 
 ## 讨论
 
