@@ -1,12 +1,13 @@
-# Kiki 人才库
+# Kiki 商店
 
-[Kiki](https://github.com/lkyxuan/kiki) 的人才库：**https://lkyxuan.github.io/kiki-store/**
+[Kiki](https://github.com/lkyxuan/kiki) 的商店：**https://lkyxuan.github.io/kiki-store/**
 
 网站就是这个仓库里的 `index.html`，读 `store.json` 列出工具和协调者。点「安装」或「在 Kiki 里打开」会直接跳到 Kiki（`kiki://install?...`），先看清它会做什么，确认后才装上，不用自己下载。
 
-上架两类：
+上架三类：
 
 - **工具**（`"type": "tool"`）：装在你电脑上的程序，比如苹果日历。只放 Kiki 审过源码的那一版。
+- **Mac 应用**（`"type": "app"`）：Kiki 自己做的、单独下载的程序，比如 AI 搬家。点「下载」直接下，不用装 Kiki。`url` 只认 `dl.kikibao.com/latest/` 下的文件，`about` 只认 `kikibao.com` 的页面。
 - **协调者**（`"type": "agent"`）：一个文件夹，里面有 `AGENTS.md` 和 `skills/`。
 
 外观不再从这里装。
