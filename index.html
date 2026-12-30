@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiki Store</title>
-<meta name="description" content="Tools and orchestrators for Kiki, all reviewed by Kiki. One click opens Kiki to install.">
+<meta name="description" content="Tools, Mac apps and orchestrators, all reviewed by Kiki. Install in one click.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-9 32 32)'%3E%3Crect x='7' y='7' width='50' height='50' rx='13' fill='%23fd890c'/%3E%3Crect x='21' y='21' width='8' height='22' rx='4' fill='%23131419'/%3E%3Crect x='35' y='21' width='8' height='22' rx='4' fill='%23131419'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* 样子照 kiki-pro 的 Gemini 样稿 design/pages/store-tools.html 版本 2「分栏清单」（用户 2026-12-26 选）；令牌跟 Kiki 界面规范一致 */
@@ -316,7 +316,7 @@ button, input { font: inherit; color: inherit; }
 <body>
 <header class="top">
   <h1 class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-9 32 32)"><rect x="7" y="7" width="50" height="50" rx="13" fill="#fd890c"/><rect x="21" y="21" width="8" height="22" rx="4" fill="#131419"/><rect x="35" y="21" width="8" height="22" rx="4" fill="#131419"/></g></svg><span data-t="title">Kiki Store</span></h1>
-  <p data-t="tagline">Only tools and orchestrators reviewed by Kiki</p>
+  <p data-t="tagline">Tools, Mac apps and orchestrators, all reviewed by Kiki</p>
   <div class="tabs" role="tablist" id="kinds"></div>
   <input class="in" type="search" id="q" placeholder="What should Kiki do? Try calendar, reminders" aria-label="Search" autocomplete="off">
   <a class="btn" href="https://github.com/lkyxuan/kiki-store/issues/new" target="_blank" rel="noopener" data-t="request">Request a tool</a>
@@ -339,26 +339,28 @@ const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
 const ICONS = {
   calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3v3H8z"/></svg>`,
   reminders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="1.5"/><path d="M11 7h9"/><circle cx="6.5" cy="12" r="1.5"/><path d="M11 12h9"/><circle cx="6.5" cy="17" r="1.5"/><path d="M11 17h9"/></svg>`,
+  "ai-banjia": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>`,
   agent: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg>`,
 };
-const KINDS = ["tool", "agent"];
+const KINDS = ["tool", "app", "agent"];
 // 界面文字，两种语言的键要一样；默认英文。上面 HTML 里写死的是英文那份，改英文时两处一起改
 const TEXT = {
   en: {
-    title: "Kiki Store", tagline: "Only tools and orchestrators reviewed by Kiki",
-    desc: "Tools and orchestrators for Kiki, all reviewed by Kiki. One click opens Kiki to install.",
+    title: "Kiki Store", tagline: "Tools, Mac apps and orchestrators, all reviewed by Kiki",
+    desc: "Tools, Mac apps and orchestrators, all reviewed by Kiki. Install in one click.",
     search: "Search", searchHint: "What should Kiki do? Try calendar, reminders", request: "Request a tool", filters: "Filters", notes: "Review notes",
     footInstall: `Nothing happens when you click? Install <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> on this computer and open it once. If Kiki says it doesn't have the tool, update Kiki to the latest version.`,
     footSubmit: `Want to list an orchestrator you made? See the <a href="https://github.com/lkyxuan/kiki-store#readme">README</a>`,
-    tool: "Tools", agent: "Orchestrators", install: "Install", openInKiki: "Open in Kiki",
+    tool: "Tools", app: "Mac apps", agent: "Orchestrators", install: "Install", download: "Download", openInKiki: "Open in Kiki",
     view: "View", all: "All reviewed", byPrep: "By setup needed",
     howTitle: "How we review", how: "We read each tool's source and check what it connects to, version by version. The version is locked, and Kiki won't install a download that doesn't match. Anything not reviewed isn't listed here.",
-    midTool: "Reviewed tools", midAgent: "Reviewed orchestrators", count: (n) => `${n} ${n === 1 ? "item" : "items"} · select one to see details`,
-    colTool: "Tool and what it does", colAgent: "Orchestrator and what it does", colPrep: "Setup and access", colSize: "Size", colSystem: "System",
+    midTool: "Reviewed tools", midApp: "Mac apps by Kiki", midAgent: "Reviewed orchestrators", count: (n) => `${n} ${n === 1 ? "item" : "items"} · select one to see details`,
+    colTool: "Tool and what it does", colApp: "App and what it does", colAgent: "Orchestrator and what it does", colPrep: "Setup and access", colSize: "Size", colSystem: "System",
     noPrep: "No setup needed", noPerm: "Read the notes first", noSize: "Tiny", noSystem: "Anywhere Kiki runs",
-    emptyTool: "No reviewed tools found", emptyAgent: "No reviewed orchestrators found", emptyHint: "Anything not reviewed isn't listed here. You can request what you need.", clear: "Clear filters",
+    emptyTool: "No reviewed tools found", emptyApp: "No Mac apps found", emptyAgent: "No reviewed orchestrators found", emptyHint: "Anything not reviewed isn't listed here. You can request what you need.", clear: "Clear filters",
     passed: "Reviewed by Kiki", source: "View source ↗", secInstall: "How to install",
-    installTool: "Click Install to open Kiki and install it there", installAgent: "Click Open in Kiki, read the notes, then install",
+    installTool: "Click Install to open Kiki and install it there", installAgent: "Click Open in Kiki, read the notes, then install", installApp: "Click Download, then double-click to open. You don't need Kiki",
+    madeBy: "Made by Kiki", latest: "Latest version", appNotes: "About this app", appDo: "What it does for you", appCaps: "What it reads and creates", appFrom: "Version and source", appVer: "Version", about: "Learn more ↗", aboutKey: "Details", writesApp: "What it creates", downloading: "Downloading. Unzip it, then double-click to open",
     prepare: "Kiki first lists what it will do and who it contacts. Nothing is installed until you confirm.", copy: "Copy link",
     secDo: "What it helps Kiki do", secCaps: "What it can see and change", reads: "Can see", writes: "Can change (after you allow it)", secNet: "Websites it contacts",
     secFrom: "Review and source", author: "Author", version: "Reviewed version", requires: "Requires", sourceKey: "Source", date: (d) => ` (${d})`,
@@ -366,20 +368,21 @@ const TEXT = {
     loadFail: "Couldn't load the list. Try refreshing the page",
   },
   zh: {
-    title: "Kiki 人才库", tagline: "只收录经 Kiki 审核的工具与协调者",
-    desc: "给 Kiki 用的工具和协调者，都由 Kiki 审过，点一下跳到 Kiki 里装上。",
+    title: "Kiki 商店", tagline: "工具、Mac 应用和协调者，都由 Kiki 审过",
+    desc: "工具、Mac 应用和协调者，都由 Kiki 审过，点一下就能装。",
     search: "搜索", searchHint: "搜想让 Kiki 做的事，例如：日历、提醒、搬家", request: "提想要的工具", filters: "筛选", notes: "审核说明书",
     footInstall: `点了没反应？先在这台电脑上装好 <a href="https://github.com/lkyxuan/kiki/releases/latest">Kiki</a> 并打开过一次；提示没有这个工具，就把 Kiki 更新到最新版。`,
     footSubmit: `想上架自己做的协调者？写法见<a href="https://github.com/lkyxuan/kiki-store#readme">仓库说明</a>`,
-    tool: "工具", agent: "协调者", install: "安装", openInKiki: "在 Kiki 里打开",
+    tool: "工具", app: "Mac 应用", agent: "协调者", install: "安装", download: "下载", openInKiki: "在 Kiki 里打开",
     view: "查看", all: "全部已审核", byPrep: "按准备工作",
     howTitle: "怎么审的", how: "工具逐版看过源码和联网情况，锁定版本，下载对不上就不装。没审过的不会出现在这里。",
-    midTool: "审核通过的工具", midAgent: "审核通过的协调者", count: (n) => `共 ${n} 项，点一行在右边看清楚再装`,
-    colTool: "工具与用途", colAgent: "协调者与用途", colPrep: "准备与权限", colSize: "大小", colSystem: "系统",
+    midTool: "审核通过的工具", midApp: "Kiki 做的 Mac 应用", midAgent: "审核通过的协调者", count: (n) => `共 ${n} 项，点一行在右边看清楚再装`,
+    colTool: "工具与用途", colApp: "应用与用途", colAgent: "协调者与用途", colPrep: "准备与权限", colSize: "大小", colSystem: "系统",
     noPrep: "不用准备", noPerm: "装之前先看说明", noSize: "很小", noSystem: "有 Kiki 就行",
-    emptyTool: "没有找到审核过的工具", emptyAgent: "没有找到审核过的协调者", emptyHint: "没审过的不会出现在这里，可以提一个想要的。", clear: "清空筛选",
+    emptyTool: "没有找到审核过的工具", emptyApp: "没有找到 Mac 应用", emptyAgent: "没有找到审核过的协调者", emptyHint: "没审过的不会出现在这里，可以提一个想要的。", clear: "清空筛选",
     passed: "已通过 Kiki 审核", source: "看源码 ↗", secInstall: "怎么装",
-    installTool: "点「安装」，直接跳到 Kiki 里装", installAgent: "点「在 Kiki 里打开」，看过说明再装",
+    installTool: "点「安装」，直接跳到 Kiki 里装", installAgent: "点「在 Kiki 里打开」，看过说明再装", installApp: "点「下载」，解开后双击就能用，不用装 Kiki",
+    madeBy: "Kiki 自己做的", latest: "最新版", appNotes: "应用说明", appDo: "能帮你做什么", appCaps: "会读什么、会生成什么", appFrom: "版本与来源", appVer: "版本", about: "看介绍 ↗", aboutKey: "介绍", writesApp: "会生成什么", downloading: "正在下载，解开后双击打开",
     prepare: "Kiki 会先列出它会做什么、会联系谁，你确认了才装上。", copy: "复制链接",
     secDo: "能让 Kiki 帮你做什么", secCaps: "能看什么、能改什么", reads: "能看什么", writes: "能改什么（你打开后）", secNet: "会联系哪些网站",
     secFrom: "审核与来源", author: "作者", version: "审核版本", requires: "系统要求", sourceKey: "源码", date: (d) => `（${d}）`,
@@ -399,52 +402,53 @@ const tr = (x, k) => (lang === "en" && x.en?.[k]) || x[k];
 
 // 工具只带一个名字：装什么、哪个版本由 Kiki 自己的名单定
 const link = (x) => {
+  if (x.type === "app") return x.url; // 单独的 Mac 小应用：直接下载，不经过 Kiki
   if (x.type === "tool") return "kiki://install?" + new URLSearchParams({ type: "tool", id: x.id });
   const p = new URLSearchParams({ type: x.type, repo: x.repo, ref: x.ref });
   if (x.path) p.set("path", x.path);
   return "kiki://install?" + p;
 };
-const tree = (x) => x.type === "tool" ? x.source : `https://github.com/${x.repo}/tree/${x.ref}${x.path ? "/" + enc(x.path) : ""}`;
+const tree = (x) => x.type === "app" ? x.about : x.type === "tool" ? x.source : `https://github.com/${x.repo}/tree/${x.ref}${x.path ? "/" + enc(x.path) : ""}`;
 const raw = (x, f) => `https://raw.githubusercontent.com/${x.repo}/${x.ref}/${enc(x.path ? x.path + "/" + f : f)}`;
-const ver = (x) => x.type === "tool" ? x.version : x.ref.slice(0, 7);
+const ver = (x) => x.type === "app" ? t.latest : x.type === "tool" ? x.version : x.ref.slice(0, 7);
 const mark = (x, sm) => `<span class="mark${sm ? " sm" : ""}" aria-hidden="true">${ICONS[x.id] || ICONS.agent}</span>`;
-const go = (x, big) => `<a class="btn primary${big ? "" : " sm"}" href="${esc(link(x))}" data-go>${x.type === "tool" ? t.install : t.openInKiki}</a>`;
+const go = (x, big) => `<a class="btn primary${big ? "" : " sm"}" href="${esc(link(x))}" data-go="${x.type}">${{ tool: t.install, app: t.download, agent: t.openInKiki }[x.type]}</a>`;
 const ul = (a) => `<ul>${a.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
 
 // 两种语言的字都搜，切到哪种都能用另一种找到
 const shown = () => items.filter((x) => x.type === kind && (!prep || x.prep === prep) && (!q || [x.author, ...[x, x.en || {}].flatMap((w) => [w.name, w.description, w.reads, w.writes]).flat()].join(" ").toLowerCase().includes(q)));
 
 function render() {
-  const tool = kind === "tool", all = items.filter((x) => x.type === kind), list = shown(), cur = list.find((x) => x.id === sel) || list[0];
+  const K = kind[0].toUpperCase() + kind.slice(1), all = items.filter((x) => x.type === kind), list = shown(), cur = list.find((x) => x.id === sel) || list[0];
   $("#kinds").innerHTML = KINDS.map((k) => `<button type="button" class="tab" role="tab" aria-selected="${k === kind}" data-kind="${k}">${t[k]} <small>${items.filter((x) => x.type === k).length}</small></button>`).join("");
   const rail = (v, n, c) => `<button type="button" class="rail-item${prep === v ? " on" : ""}" data-prep="${esc(v)}" aria-pressed="${prep === v}"><span>${esc(n)}</span><small>${c}</small></button>`;
   const preps = [...new Set(all.map((x) => x.prep).filter(Boolean))];
   $("#rail").innerHTML = `<div class="rail-sec"><div class="rail-h">${t.view}</div>${rail("", t.all, all.length)}</div>
     ${preps.length ? `<div class="rail-sec"><div class="rail-h">${t.byPrep}</div>${preps.map((p) => rail(p, tr(all.find((x) => x.prep === p), "prep"), all.filter((x) => x.prep === p).length)).join("")}</div>` : ""}
     <div class="rail-box"><b>${t.howTitle}</b><span>${t.how}</span></div>`;
-  $("#mid").innerHTML = `<div class="mid-bar"><div class="mid-bar-l"><h2>${tool ? t.midTool : t.midAgent}</h2><small>${t.count(list.length)}</small></div></div>
-    ${list.length ? `<div class="col-head"><span>${tool ? t.colTool : t.colAgent}</span><span>${t.colPrep}</span><span>${t.colSize}</span><span>${t.colSystem}</span><span></span></div>
+  $("#mid").innerHTML = `<div class="mid-bar"><div class="mid-bar-l"><h2>${t["mid" + K]}</h2><small>${t.count(list.length)}</small></div></div>
+    ${list.length ? `<div class="col-head"><span>${t["col" + K]}</span><span>${t.colPrep}</span><span>${t.colSize}</span><span>${t.colSystem}</span><span></span></div>
     <div class="list">${list.map((x) => `<div class="row${x === cur ? " on" : ""}" data-sel="${esc(x.id)}">
       <button type="button" class="cell-pick" aria-pressed="${x === cur}">${mark(x, true)}<span class="cell-t"><b>${esc(tr(x, "name"))}</b><span>${esc(tr(x, "description"))}</span></span></button>
       <span class="cell-prep"><span>${esc(tr(x, "prep") || t.noPrep)}</span><small>${esc(tr(x, "perm") || t.noPerm)}</small></span>
       <span class="cell-size">${esc(tr(x, "size") || t.noSize)}</span><span class="cell-prep">${esc(tr(x, "system") || t.noSystem)}</span><span class="cell-act">${go(x)}</span></div>`).join("")}</div>`
-    : `<div class="empty"><b>${tool ? t.emptyTool : t.emptyAgent}</b><p>${t.emptyHint}</p><button type="button" class="btn" data-clear>${t.clear}</button></div>`}`;
+    : `<div class="empty"><b>${t["empty" + K]}</b><p>${t.emptyHint}</p><button type="button" class="btn" data-clear>${t.clear}</button></div>`}`;
   $("#side").hidden = !cur;
   $("#side").innerHTML = cur ? side(cur) : "";
 }
 function side(x) {
   const sec = (h, body, right = "") => `<section class="d-sec"><div class="d-sec-h"><span>${h}</span>${right}</div>${body}</section>`;
   const kv = (rows) => `<div class="d-kv">${rows.filter((r) => r[1]).map(([k, v]) => `<div class="d-kv-row"><span>${k}</span><span>${v}</span></div>`).join("")}</div>`;
-  const src = `<a href="${esc(tree(x))}" target="_blank" rel="noopener">${t.source}</a>`;
-  const tool = x.type === "tool";
-  return `<div class="dos-banner"><span>${t.notes} · ${esc(ver(x))}</span><span class="st"><i class="dot ok"></i>${t.passed}</span></div>
+  const src = `<a href="${esc(tree(x))}" target="_blank" rel="noopener">${x.type === "app" ? t.about : t.source}</a>`;
+  const app = x.type === "app", tool = x.type === "tool";
+  return `<div class="dos-banner"><span>${app ? t.appNotes : t.notes} · ${esc(ver(x))}</span><span class="st"><i class="dot ok"></i>${app ? t.madeBy : t.passed}</span></div>
     <div class="dos-h">${mark(x)}<div><h2>${esc(tr(x, "name"))}</h2><span class="chips">${["system", "perm", "size"].map((k) => tr(x, k)).filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</span></div></div>
     <div class="dos-b">
-      ${sec(t.secInstall, `<div class="d-box"><b>${tool ? t.installTool : t.installAgent}</b><p>${esc(tr(x, "prepare") || t.prepare)}</p><div class="d-acts">${go(x, true)}${tool ? "" : `<button type="button" class="btn" data-copy="${esc(x.id)}">${t.copy}</button>`}</div></div>`)}
-      ${sec(t.secDo, `<p>${esc(tr(x, "description"))}</p>`)}
+      ${sec(t.secInstall, `<div class="d-box"><b>${app ? t.installApp : tool ? t.installTool : t.installAgent}</b><p>${esc(tr(x, "prepare") || t.prepare)}</p><div class="d-acts">${go(x, true)}${tool || app ? "" : `<button type="button" class="btn" data-copy="${esc(x.id)}">${t.copy}</button>`}</div></div>`)}
+      ${sec(app ? t.appDo : t.secDo, `<p>${esc(tr(x, "description"))}</p>`)}
       ${x.preview ? `<img src="${esc(raw(x, x.preview))}" alt="">` : ""}
-      ${tool ? sec(t.secCaps, `<div class="d-caps"><div><b>${t.reads}</b>${ul(tr(x, "reads"))}</div><div class="off"><b>${t.writes}</b>${ul(tr(x, "writes"))}</div></div>`) + sec(t.secNet, `<div class="d-box"><p>${esc(tr(x, "net"))}</p></div>`) : ""}
-      ${sec(t.secFrom, kv([[t.author, esc(x.author)], [t.version, `<span class="mono">${esc(ver(x))}</span>${x.reviewed ? t.date(esc(x.reviewed)) : ""}`], [t.requires, esc(tr(x, "requires"))], [t.sourceKey, src]]))}
+      ${tool || app ? sec(app ? t.appCaps : t.secCaps, `<div class="d-caps"><div><b>${t.reads}</b>${ul(tr(x, "reads"))}</div><div${app ? "" : ' class="off"'}><b>${app ? t.writesApp : t.writes}</b>${ul(tr(x, "writes"))}</div></div>`) + sec(t.secNet, `<div class="d-box"><p>${esc(tr(x, "net"))}</p></div>`) : ""}
+      ${sec(app ? t.appFrom : t.secFrom, kv([[t.author, esc(x.author)], [app ? t.appVer : t.version, `<span class="mono">${esc(ver(x))}</span>${x.reviewed ? t.date(esc(x.reviewed)) : ""}`], [t.requires, esc(tr(x, "requires"))], [app ? t.aboutKey : t.sourceKey, src]]))}
     </div>`;
 }
 // 换语言：静态的字、标题、说明一起换，再重画清单（选中的、筛选、搜索都留着）
@@ -473,7 +477,7 @@ function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList
 document.addEventListener("click", (e) => {
   const at = (k) => e.target.closest(`[data-${k}]`);
   let b;
-  if (at("go")) { toast(t.opening); b = at("sel"); if (b) { sel = b.dataset.sel; render(); } }
+  if ((b = at("go"))) { toast(b.dataset.go === "app" ? t.downloading : t.opening); b = at("sel"); if (b) { sel = b.dataset.sel; render(); } }
   else if ((b = at("copy"))) navigator.clipboard?.writeText(tree(items.find((x) => x.id === b.dataset.copy))).then(() => toast(t.copied), () => toast(t.copyFail));
   else if ((b = at("kind"))) { kind = b.dataset.kind; prep = sel = ""; render(); }
   else if ((b = at("prep"))) { prep = b.dataset.prep; render(); }
@@ -482,7 +486,7 @@ document.addEventListener("click", (e) => {
 });
 $("#q").oninput = (e) => {
   q = e.target.value.trim().toLowerCase();
-  if (q && !shown().length) { const other = KINDS.find((k) => k !== kind), was = [kind, prep]; [kind, prep] = [other, ""]; if (!shown().length) [kind, prep] = was; } // 这一类没有、另一类有，就跳过去
+  if (q && !shown().length) { const was = [kind, prep]; prep = ""; if (!KINDS.some((k) => { kind = k; return shown().length; })) [kind, prep] = was; } // 这一类没有、另一类有，就跳过去
   render();
 };
 
@@ -492,6 +496,8 @@ const list = (a) => Array.isArray(a) && a.length && a.every((s) => typeof s === 
 const ok = {
   // 和 Kiki 里的校验一致：锁 commit、仓库名合规；写错的条目跳过
   agent: (x) => /^[\w.-]+\/[\w.-]+$/.test(x.repo || "") && /^[0-9a-f]{40}$/.test(x.ref || "") && !(x.path || "").split("/").some((p) => p === ".." || p.startsWith(".")),
+  // 只认我们自己下载站的文件和官网介绍页
+  app: (x) => /^https:\/\/dl\.kikibao\.com\/latest\/[\w.-]+$/.test(x.url || "") && /^https:\/\/kikibao\.com\//.test(x.about || "") && list(x.reads) && list(x.writes),
   tool: (x) => /^[a-z0-9-]{1,40}$/.test(x.id) && /^https:\/\/github\.com\//.test(x.source || "") && x.version && list(x.reads) && list(x.writes),
 };
 fetch("store.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => {

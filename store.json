@@ -87,6 +87,49 @@
       }
     },
     {
+      "id": "ai-banjia",
+      "type": "app",
+      "name": "AI 搬家",
+      "description": "把 Claude Code、Codex 存在这台电脑上的聊天、记忆、Skill、指令和连接器配置导出来备份，账号用不了也能换个 AI 接着干。",
+      "prepare": "第一次打开时，Mac 可能会问能不能用「下载」文件夹，点「允许」。",
+      "reads": [
+        "Claude Code 和 Codex 的本机聊天",
+        "Skill、指令、记忆和连接器配置"
+      ],
+      "writes": [
+        "在「下载」里放一个「搬家-日期」文件夹",
+        "里面的「原样备份」没打码，别发给别人"
+      ],
+      "author": "Kiki",
+      "prep": "需要系统权限",
+      "perm": "不改原来的文件",
+      "size": "约 0.7 MB",
+      "system": "只支持 Mac",
+      "requires": "macOS 11 以上",
+      "net": "不联网，不花 token，不带登录凭证。网页版 claude.ai、ChatGPT 上的聊天不在电脑里，导不出来。",
+      "url": "https://dl.kikibao.com/latest/AI-banjia-mac.zip",
+      "about": "https://kikibao.com/banjia/",
+      "en": {
+        "name": "AI Move",
+        "description": "Backs up the Claude Code and Codex chats, memories, skills, instructions and connector settings on this Mac, so you can carry on in another AI if you lose the account.",
+        "prepare": "The first time you open it, your Mac may ask for access to your Downloads folder. Click Allow. The app itself is in Chinese.",
+        "reads": [
+          "Claude Code and Codex chats on this Mac",
+          "Skills, instructions, memories and connector settings"
+        ],
+        "writes": [
+          "A dated folder in Downloads",
+          "Its original copies aren't redacted, so don't share them"
+        ],
+        "prep": "Needs permission",
+        "perm": "Leaves your files as they are",
+        "size": "About 0.7 MB",
+        "system": "Mac only",
+        "requires": "macOS 11 or later",
+        "net": "None. It works offline, uses no tokens and leaves out login credentials. Chats on claude.ai or ChatGPT on the web aren't stored on your Mac, so they aren't included."
+      }
+    },
+    {
       "id": "banjia",
       "type": "agent",
       "name": "搬家专家",
